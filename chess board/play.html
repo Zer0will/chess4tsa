@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+      /* Make all textual content on the game page bold */
+      .game-container, .game-container * { font-weight: 800 !important; }
+      /* Keep chess piece glyphs extra-bold */
+      .piece { font-weight: 900 !important; }
+    </style>
+</head>
+<body style="overflow:hidden;">
+    <div class="game-container" style="max-width:720px; margin: 16px auto;">
+            <div class="status-bar">
+                <span id="turn-indicator">White to move</span>
+                <span id="game-status"></span>
+                <label for="time-control">Time:</label>
+                <select id="time-control">
+                    <option value="300000" selected>5:00</option>
+                    <option value="600000">10:00</option>
+                    <option value="900000">15:00</option>
+                    <option value="1200000">20:00</option>
+                    <option value="1800000">30:00</option>
+                    <option value="2700000">45:00</option>
+                    <option value="3600000">60:00</option>
+                </select>
+                <button id="start-btn">Start</button>
+                <a id="profile-btn" href="profile.html">Profile</a>
+                <!-- Separate pages navigation -->
+                
+            </div>
+        <main>
+            <div class="left-sidebar">
+                <div class="player-info">
+                    <div class="player-label"></div>
+                    <div class="timer"></div>
+                </div>
+                <!-- White captured tray on left side -->
+                <div class="tray white-tray">
+                    <div class="tray-title">White Captured</div>
+                    <div id="white-captured" class="tray-pieces"></div>
+                </div>
+                
+            </div>
+    <div id="chess-board" class="chess-board"></div>
+            <div class="right-sidebar">
+                <div class="player-info">
+                    <div class="player-label"></div>
+                    <div class="timer"></div>
+                </div>
+                <!-- Black captured tray on right side -->
+                <div class="tray black-tray">
+                    <div class="tray-title">Black Captured</div>
+                    <div id="black-captured" class="tray-pieces"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Overlay mask for modals -->
+        <div id="overlay-mask" class="overlay-mask" style="display:none;"></div>
+
+        <!-- Result Modal -->
+        <div id="result-modal" class="modal hidden">
+          <div class="modal-content">
+            <h2>Game Result</h2>
+            <p id="result-summary" style="color:#f5f5dc;">Result summary…</p>
+            <p id="result-points" style="color:#ffd166;">Points awarded: +0</p>
+            <div class="modal-actions" style="justify-content:flex-end;">
+              <button id="result-profile">Profile</button>
+              <button id="result-close">Close</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Difficulty Selection Modal removed: now chosen from Profile page -->
+
+        <!-- Payment removed -->
+        <!-- Payment Modal -->
+        <div id="payment-modal" class="modal hidden">
+          <div class="modal-content">
+            <h2>Fundraising Payment</h2>
+            <p id="payment-desc" style="color:#fff; font-weight:700;">This payment is for fundraising.</p>
+            <p id="payment-amount" style="color:#ffd166; font-weight:800;">Amount: $0.00</p>
+            <div id="card-element" style="padding:12px; background:#583101; border-radius:8px;"></div>
+            <div id="payment-error" style="color:#ff6b6b; min-height:20px; margin-top:6px;"></div>
+            <div class="modal-actions" style="justify-content:flex-end;">
+              <button id="pay-cancel">Cancel</button>
+              <button id="pay-confirm">Pay & Start</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leaderboard Modal -->
+        <div id="leaderboard-modal" class="modal hidden">
+          <div class="modal-content">
+            <h2>Leaderboard</h2>
+            <ol id="leaderboard-list"></ol>
+            <div class="modal-actions">
+              <button id="leaderboard-close">Close</button>
+            </div>
+          </div>
+        </div>
+    </div>
+    <script src="js/api-config.js"></script>
+    <script src="app.js"></script>
+    <script src="https://js.stripe.com/v3"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Container and header neuromorphic texture */
+    .game-container { max-width: 1400px; margin: 24px auto; position: relative; border-radius: 16px; box-shadow: -36px -36px 72px rgba(255,255,255,0.12), 36px 36px 72px rgba(0,0,0,0.55), inset -6px -6px 12px rgba(255,255,255,0.09), inset 6px 6px 12px rgba(0,0,0,0.30); overflow: hidden; }
+    .game-container::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:0.00; background-image: none; }
+    header { display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:10px;background-color:#7f4f24;color:#fff;padding:16px 24px;border-radius:14px; position: relative; overflow:hidden; background-image: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.12)); box-shadow: -16px -16px 32px rgba(255,255,255,0.12), 16px 16px 32px rgba(0,0,0,0.40); }
+    header::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:0.18; background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), radial-gradient(rgba(0,0,0,0.06) 1px, transparent 1px); background-size: 3px 3px, 3px 3px; background-position: 0 0, 1px 2px; mix-blend-mode:multiply; }
+    .title { font-weight: 800; color: #583101; }
+    .dashboard { padding: clamp(24px, 4vw, 48px); }
+
+    /* Grid of cards */
+    .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .card { background:#7f4f24; border-radius: 14px; padding: 16px; color:#f5f5dc; box-shadow: -28px -28px 56px rgba(255,255,255,0.12), 28px 28px 56px rgba(0,0,0,0.55); position: relative; overflow:hidden; }
+    .card::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:0.2; background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), radial-gradient(rgba(0,0,0,0.06) 1px, transparent 1px); background-size: 3px 3px, 3px 3px; background-position: 0 0, 1px 2px; mix-blend-mode: multiply; }
+    .card h3 { margin: 0 0 8px; color:#f5f5dc; font-weight:800; }
+    .stat { font-size: 18px; font-weight:800; color:#f5f5dc; }
+    .muted { color:#f5f5dc; font-weight:700; }
+
+    /* Leaderboard Section - distinct neuromorphic panel */
+    .leaderboard-section { margin-top: 16px; background:#583101; border-radius:16px; padding:16px; position:relative; overflow:hidden; box-shadow: none; }
+    .leaderboard-section::before { content:""; position:absolute; inset:0; display:none; }
+    .leaderboard-title { margin:0 0 12px; color:#f5f5dc; font-weight:800; font-size:22px; }
+    .leaderboard-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; }
+
+    /* Player cards with different neuromorphic shadow */
+    .player-card { background:#582f0e; border-radius:12px; padding:14px; color:#f5f5dc; position:relative; box-shadow: -28px -28px 56px rgba(255,255,255,0.12), 28px 28px 56px rgba(0,0,0,0.55); }
+    .player-header { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+    .rank-badge { background:#936639; color:#fff; font-weight:800; border-radius:10px; padding:4px 10px; box-shadow: -3px -3px 6px rgba(255,255,255,0.20), 3px 3px 6px rgba(0,0,0,0.30); }
+    .player-name { font-weight:800; color:#f5f5dc; font-size:18px; }
+    .player-points { display:inline-block; margin-top:6px; padding:6px 10px; border-radius:10px; background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.25); font-weight:800; color:#f5f5dc; }
+    .player-points .points-value { font-size:22px; color:#ffd166; }
+
+    /* Welcome banner */
+    .welcome { display:flex; gap:12px; align-items:center; flex-direction: column; }
+    /* Hero section: increased padding and strong neumorphic card */
+    .card.welcome { background:#7f4f24; padding: 28px; border-radius:16px; box-shadow: -24px -24px 48px rgba(255,255,255,0.16), 24px 24px 48px rgba(0,0,0,0.50); }
+    .card.welcome::before { display:block; content:""; position:absolute; inset:0; pointer-events:none; opacity:0.15; background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), radial-gradient(rgba(0,0,0,0.06) 1px, transparent 1px); background-size: 3px 3px, 3px 3px; background-position: 0 0, 1px 2px; }
+    .welcome img { width: 100%; height: clamp(220px, 42vh, 460px); border: none; border-radius: 12px; object-fit: cover; box-sizing: border-box; padding: 0; }
+    .welcome .who { font-size: 20px; font-weight: 800; color:#583101; }
+    .lb-name { font-weight: 800; color:#583101; font-size: 18px; }
+    .lb-points { font-weight: 800; color:#583101; font-size: 16px; }
+
+    /* Top list */
+    .top-list { list-style: none; padding: 0; margin: 0; }
+    .top-list li { font-weight:800; color:#583101; margin: 4px 0; }
+
+    /* Actions */
+    .actions { display:flex; gap:10px; }
+    .btn { background:#f5f5dc; color:#583101; border:none; border-radius:10px; padding:10px 12px; font-weight:800; cursor:pointer; box-shadow: -3px -3px 6px rgba(255,255,255,0.25), 3px 3px 6px rgba(0,0,0,0.25); }
+  </style>
+  <style>
+    /* Mobile: stack header elements for breathing room */
+    @media (max-width: 480px) {
+      .game-container > header { flex-direction: column; align-items: flex-start; }
+      .game-container > header .status-bar { margin-top: 8px; }
+    }
+  </style>
+  <style>
+    /* Responsive adjustments for dashboard spacing */
+    @media (max-width: 768px) {
+      .dashboard { padding: 18px; }
+    }
+    @media (max-width: 480px) {
+      .dashboard { padding: 12px; }
+      .leaderboard-title { font-size: 18px; }
+      .player-name { font-size: 16px; }
+      .player-points .points-value { font-size: 18px; }
+    }
+  </style>
+  <style>
+    /* Difficulty modal overrides: larger container and grid of difficulty cards */
+    #difficulty-modal .modal-content {
+      max-width: 980px; width: 92vw;
+      background: #583101; /* dark brown base */
+      border: 2px solid #936639; /* brown accent frame */
+      /* texture layers over dark brown */
+      background-image:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.016 0.08' numOctaves='3' seed='21'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.16'/></svg>"),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.010 0.10' numOctaves='2' seed='7'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.12'/></svg>");
+      background-repeat: repeat, repeat;
+      background-size: 220px 220px, 260px 260px;
+      background-position: 0 0, 60px 40px;
+      background-blend-mode: overlay, overlay;
+    }
+    .difficulty-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .diff-card { background:#7f5539; color:#f5f5dc; border-radius:12px; padding:12px; border:1px solid rgba(255,255,255,0.22); cursor:pointer; }
+    .diff-card:hover { filter: brightness(1.06); }
+    .diff-header { font-weight:800; font-size:18px; margin-bottom:8px; }
+    .points-row { display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; }
+    .points-cell { background:#6a3a22; border:1px solid rgba(255,255,255,0.22); border-radius:10px; padding:8px; text-align:center; }
+    .points-cell .label { font-size:12px; color:#fff; }
+    .points-cell .value { font-weight:800; font-size:20px; color:#ffd166; }
+    /* Texture for difficulty cards and points cells to match page’s textured aesthetic */
+    .diff-card {
+      background-image:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.020 0.085' numOctaves='3' seed='15'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.18'/></svg>"),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.10' numOctaves='2' seed='8'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.12'/></svg>");
+      background-repeat: repeat, repeat;
+      background-size: 200px 200px, 240px 240px;
+      background-position: 0 0, 60px 40px;
+      background-blend-mode: multiply, overlay;
+    }
+    .points-cell {
+      background-image:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.018 0.08' numOctaves='2' seed='9'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.15'/></svg>");
+      background-repeat: repeat;
+      background-size: 160px 160px;
+      background-position: 0 0;
+      background-blend-mode: overlay;
+    }
+  </style>
+  <style>
+    /* Make the stats cards below the hero visibly distinct */
+    .cards .card {
+      background: #7f4f24 !important; /* requested exact color */
+      border: 1px solid rgba(255,255,255,0.22); /* subtle edge to separate from background */
+    }
+  </style>
+  <style>
+    /* Match main page noisy textures for consistency */
+    .card,
+    .player-card {
+      background-image:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.10' numOctaves='4' seed='7'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.18'/></svg>"),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.018 0.06' numOctaves='2' seed='19'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.14'/></svg>");
+      background-repeat: repeat, repeat !important;
+      background-size: 200px 200px, 240px 240px !important;
+      background-position: 0 0, 60px 40px !important;
+      background-blend-mode: overlay, overlay !important;
+    }
+  </style>
+  <style>
+    /* Cards: exact #7f4f24 base with the same noisy textures as body */
+    .card {
+      background:#7f4f24 !important;
+      background-image:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.10' numOctaves='4' seed='7'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.18'/></svg>"),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.018 0.06' numOctaves='2' seed='19'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.14'/></svg>");
+      background-repeat: repeat, repeat;
+      background-size: 200px 200px, 240px 240px;
+      background-position: 0 0, 60px 40px;
+      background-blend-mode: overlay, overlay;
+    }
+    .card.welcome {
+      background:#582f0e !important;
+      box-shadow: -28px -28px 56px rgba(255,255,255,0.12), 28px 28px 56px rgba(0,0,0,0.55);
+      padding: 24px;
+      background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.016 0.09' numOctaves='3' seed='12'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.12'/></svg>");
+      background-repeat: repeat;
+      background-size: 180px 180px;
+      background-position: 0 0;
+      background-blend-mode: overlay;
+    }
+    .player-card {
+      background:#7f4f24 !important;
+      background-image:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.10' numOctaves='4' seed='7'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.18'/></svg>"),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.018 0.06' numOctaves='2' seed='19'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.14'/></svg>");
+      background-repeat: repeat, repeat;
+      background-size: 200px 200px, 240px 240px;
+      background-position: 0 0, 60px 40px;
+      background-blend-mode: overlay, overlay;
+    }
+  </style>
+  <style>
+    /* Flatten cards: remove neuromorphic shadows from all cards */
+    .card,
+    .card.welcome,
+    .player-card {
+      box-shadow: none !important;
+    }
+    /* Increase padding around the profile image */
+    .card.welcome img {
+      padding: 20px;
+    }
+  </style>
+  <style>
+    /* Fix image distortion and reduce shadows */
+    .game-container { box-shadow: -12px -12px 24px rgba(255,255,255,0.06), 12px 12px 24px rgba(0,0,0,0.30) !important; }
+    .card.welcome { background: transparent !important; background-image: none !important; padding: 0 !important; }
+    .card.welcome::before { display: none !important; }
+    .welcome img { mix-blend-mode: normal !important; filter: none !important; }
+  </style>
+  <style>
+    /* Apply strong textured overlays to header and leaderboard panel to match main background */
+    header {
+      background-color: #7f4f24; /* base */
+      background-image:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.016 0.08' numOctaves='3' seed='21'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.16'/></svg>"),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.010 0.10' numOctaves='2' seed='7'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.12'/></svg>");
+      background-repeat: repeat, repeat;
+      background-size: 220px 220px, 260px 260px;
+      background-position: 0 0, 60px 40px;
+      background-blend-mode: overlay, overlay;
+    }
+    header::before { display: none; }
+
+    .leaderboard-section {
+      background-color: #583101; /* dark brown base */
+      background-image:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.10' numOctaves='4' seed='7'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.18'/></svg>"),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.018 0.06' numOctaves='2' seed='19'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.14'/></svg>");
+      background-repeat: repeat, repeat;
+      background-size: 200px 200px, 240px 240px;
+      background-position: 0 0, 60px 40px;
+      background-blend-mode: overlay, overlay;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <header>
+      <div class="title">Welcome <span id="header-username"></span></div>
+      <nav class="status-bar" style="margin:0; display:flex; align-items:center; gap:14px;">
+        <a class="btn" href="play.html">Play Now</a>
+        <button id="logout-btn" class="btn">Log Out</button>
+      </nav>
+    </header>
+
+    <section class="dashboard">
+      <div class="card welcome">
+        <img src="images/chess profile.jpg" alt="Profile" />
+      </div>
+
+      <div class="cards" style="margin-top:12px;">
+        <div class="card"><h3>Games Played</h3><div class="stat" id="stat-games">0</div></div>
+        <div class="card"><h3>Total Wins</h3><div class="stat" id="stat-wins">0</div></div>
+        <div class="card"><h3>Total Losses</h3><div class="stat" id="stat-losses">0</div></div>
+        <div class="card"><h3>Total Points</h3><div class="stat" id="stat-points">0</div></div>
+        <div class="card"><h3>Total Payments</h3><div class="stat" id="stat-paid">0</div></div>
+      </div>
+
+      <section class="leaderboard-section">
+        <h3 class="leaderboard-title">Top Players</h3>
+        <div class="leaderboard-grid" id="leaderboard-cards"></div>
+      </section>
+    </section>
+  </div>
+
+  <!-- Overlay and Difficulty Selection Modal -->
+  <div id="overlay-mask" class="overlay-mask" style="display:none;"></div>
+  <div id="difficulty-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Select Bot Difficulty</h2>
+      <p style="color:#f5f5dc;font-weight:700;">Choose a level to start. Points per outcome are shown.</p>
+      <div id="difficulty-grid" class="difficulty-grid"></div>
+      <div class="modal-actions" style="justify-content:flex-end;">
+        <button id="close-diff-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api-config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (async function(){
+      // Use dynamic API base URL (works for both local and production)
+      const API_BASE = window.API_BASE || window.location.origin;
+      // Require login
+      const username = App.getCurrentUsername();
+      if (!username) { window.location.href = 'index.html'; return; }
+      let user = null;
+      try {
+        const resp = await fetch(`${API_BASE}/api/users/${encodeURIComponent(username)}`);
+        const data = await resp.json();
+        if (resp.ok && data.ok) {
+          user = data.user;
+        }
+      } catch {}
+      if (!user) {
+        // No API data available; use minimal placeholder to keep UI responsive
+        user = { username, points: 0, gamesPlayed: 0, wins: 0, losses: 0, totalPaid: 0 };
+      }
+
+      // Fill stats
+      const elHeaderUsername = document.getElementById('header-username');
+      if (elHeaderUsername) { elHeaderUsername.textContent = user.username; }
+      document.getElementById('stat-games').textContent = Number(user.gamesPlayed||0);
+      document.getElementById('stat-wins').textContent = Number(user.wins||0);
+      document.getElementById('stat-losses').textContent = Number(user.losses||0);
+      document.getElementById('stat-points').textContent = Number(user.points||0);
+      const elPaid = document.getElementById('stat-paid');
+      if (elPaid) { elPaid.textContent = Number(user.totalPaid||0); }
+
+      // Leaderboard as individual player cards
+      const lb = document.getElementById('leaderboard-cards');
+      lb.innerHTML = '';
+      let top = [];
+      try {
+        const resp = await fetch(`${API_BASE}/api/users/top?limit=10`);
+        const data = await resp.json().catch(() => ({ ok:false }));
+        if (resp.ok && data.ok) {
+          top = data.users || [];
+        }
+      } catch {}
+      if (!top.length) {
+        const empty = document.createElement('div');
+        empty.className = 'muted';
+        empty.textContent = 'No leaderboard data available.';
+        lb.appendChild(empty);
+      }
+      top.forEach((u,i) => {
+        const div = document.createElement('div');
+        div.className = 'player-card';
+        div.innerHTML = `
+          <div class="player-header">
+            <span class="rank-badge">${i+1}</span>
+            <span class="player-name">${u.username}</span>
+          </div>
+          <div class="player-points"><span class="points-value">${u.points||0}</span> pts</div>
+        `;
+        lb.appendChild(div);
+      });
+
+      // Points rule card removed as requested
+
+      // Logout wiring
+      const logoutBtn = document.getElementById('logout-btn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          App.logout();
+          window.location.href = 'index.html';
+        });
+      }
+
+      // Play Now → open difficulty selection modal
+      const playBtn = document.querySelector('a.btn[href="play.html"]');
+      const overlay = document.getElementById('overlay-mask');
+      const modal = document.getElementById('difficulty-modal');
+      const grid = document.getElementById('difficulty-grid');
+      const closeBtn = document.getElementById('close-diff-modal');
+
+      function showModal(){ if (overlay) overlay.style.display = 'block'; if (modal) modal.classList.remove('hidden'); }
+      function hideModal(){ if (overlay) overlay.style.display = 'none'; if (modal) modal.classList.add('hidden'); }
+
+      function renderDifficultyCards(){
+        if (!grid) return;
+        grid.innerHTML = '';
+        let pointsMap = null;
+        try { pointsMap = App.getPointsMap(); } catch {}
+        pointsMap = pointsMap || {
+          beginner: { win:5, draw:2, loss:0 },
+          intermediate: { win:10, draw:5, loss:0 },
+          expert: { win:15, draw:7, loss:0 },
+          master: { win:25, draw:10, loss:0 }
+        };
+        const levels = [
+          { key:'beginner', label:'Beginner' },
+          { key:'intermediate', label:'Intermediate' },
+          { key:'expert', label:'Expert' },
+          { key:'master', label:'Master' }
+        ];
+        levels.forEach(L => {
+          const card = document.createElement('div');
+          card.className = 'diff-card';
+          card.setAttribute('data-level', L.key);
+          const P = pointsMap[L.key] || { win:0, draw:0, loss:0 };
+          card.innerHTML = `
+            <div class="diff-header">${L.label}</div>
+            <div class="points-row">
+              <div class="points-cell"><div class="label">Win</div><div class="value">+${P.win}</div></div>
+              <div class="points-cell"><div class="label">Draw</div><div class="value">+${P.draw}</div></div>
+              <div class="points-cell"><div class="label">Loss</div><div class="value">+${P.loss}</div></div>
+            </div>
+          `;
+          card.addEventListener('click', () => {
+            try { App.setDifficulty(L.key); } catch { localStorage.setItem('difficulty', L.key); }
+            window.location.href = 'play.html';
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      if (playBtn) {
+        playBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          renderDifficultyCards();
+          showModal();
+        });
+      }
+      if (closeBtn) closeBtn.addEventListener('click', hideModal);
+      if (overlay) overlay.addEventListener('click', hideModal);
+    })();
+  </script>
+</body>
+</html>

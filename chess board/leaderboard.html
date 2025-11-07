@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaderboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-container" style="max-width:680px; margin: 40px auto;">
+    <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <div class="title">Leaderboard</div>
+      <nav class="status-bar" style="margin:0;">
+        <a href="play.html">Play</a>
+        <a href="points.html">Points</a>
+      </nav>
+    </header>
+
+    <section class="modal-content" style="position:relative; z-index:1;">
+      <h2>Top Players</h2>
+      <ol id="leaderboard-list-page"></ol>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    (function(){
+      const list = document.getElementById('leaderboard-list-page');
+      App.updateLeaderboardList(list);
+    })();
+  </script>
+</body>
+</html>

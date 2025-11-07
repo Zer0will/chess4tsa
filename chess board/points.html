@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Points</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-container" style="max-width:720px; margin: 40px auto;">
+    <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <div class="title">Points & Rules</div>
+      <nav class="status-bar" style="margin:0;">
+        <a href="play.html">Play</a>
+        <a href="leaderboard.html">Leaderboard</a>
+      </nav>
+    </header>
+
+    <section class="modal-content" style="position:relative; z-index:1;">
+      <h2>Your Points</h2>
+      <p style="color:#fff;font-weight:700;">Total Points: <span id="points-total">0</span></p>
+      <h2 style="margin-top:16px;">Rules by Difficulty</h2>
+      <p style="color:#f5f5dc;font-weight:700;">Selected Difficulty: <span id="difficulty-label">Intermediate</span></p>
+      <ul id="points-rules" style="color:#fff;font-weight:700;">
+        <li>Win: +10 points</li>
+        <li>Draw: +5 points</li>
+        <li>Loss: +0 points</li>
+      </ul>
+      <p style="margin-top:10px;color:#f5f5dc;font-weight:700;">Points are awarded automatically at game end when playing the bot.</p>
+      <h2 style="margin-top:16px;">Full Mapping</h2>
+      <ul style="color:#fff;font-weight:700;">
+        <li>Beginner — Win: +5, Draw: +2, Loss: +0</li>
+        <li>Intermediate — Win: +10, Draw: +5, Loss: +0</li>
+        <li>Expert — Win: +15, Draw: +7, Loss: +0</li>
+        <li>Master — Win: +25, Draw: +10, Loss: +0</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    (function(){
+      document.getElementById('points-total').textContent = App.getPointsForCurrent();
+      const d = App.getDifficulty();
+      const P = App.getDifficultyPoints();
+      document.getElementById('difficulty-label').textContent = d[0].toUpperCase() + d.slice(1);
+      const rules = document.getElementById('points-rules');
+      rules.innerHTML = '';
+      const li1 = document.createElement('li'); li1.textContent = `Win: +${P.win} points`;
+      const li2 = document.createElement('li'); li2.textContent = `Draw: +${P.draw} points`;
+      const li3 = document.createElement('li'); li3.textContent = `Loss: +${P.loss} points`;
+      rules.appendChild(li1); rules.appendChild(li2); rules.appendChild(li3);
+    })();
+  </script>
+</body>
+</html>

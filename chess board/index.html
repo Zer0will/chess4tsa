@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .hero-wrap { display:flex; gap:16px; align-items: stretch; }
+    .hero-img { flex: 1 1 auto; }
+    .hero-img img { width: 100%; height: auto; max-height: 56vh; border-radius: 16px; display: block; object-fit: cover; }
+    .auth-card { flex: 0 0 320px; background:#7f4f24; color:#fff; border-radius:12px; padding:12px; position:relative; overflow:hidden; box-shadow: -8px -8px 16px rgba(255,255,255,0.08), 8px 8px 16px rgba(0,0,0,0.35); }
+    .auth-card h2 { margin:0 0 6px; font-size:18px; }
+    /* Bold dark brown for signup heading */
+    #auth-signup h2 { color:#583101; font-weight:800; }
+    .auth-card p { margin:0 0 10px; font-size:13px; opacity:0.9; }
+    .auth-card form { display:flex; flex-direction:column; gap:12px; }
+    .auth-card form > div { display:flex; flex-direction:column; gap:8px; }
+    .auth-card label { font-size:12px; font-weight:700; color:#583101; }
+    .auth-card input { width:100%; box-sizing:border-box; border:none; border-radius:8px; padding:8px; background:#f5f5dc; color:#000; }
+    .auth-card button { background:#f5f5dc; color:#583101; border:none; border-radius:8px; padding:8px; cursor:pointer; font-weight:800; box-shadow: -3px -3px 6px rgba(255,255,255,0.25), 3px 3px 6px rgba(0,0,0,0.25); }
+    .auth-card h2 strong { color:#583101; }
+    .auth-card::before { content:""; position:absolute; inset:0; pointer-events:none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.12 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n2'><feTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n2)'/></svg>"); background-blend-mode: overlay, overlay; background-size: 220px 220px, 160px 160px; background-position: 0 0, 60px 40px; mix-blend-mode: overlay; }
+    /* Evenly distribute space in login view to use full card height */
+    #auth-login { display:flex; flex-direction:column; justify-content: space-evenly; height: 100%; }
+    #auth-login h2 { margin: 0; }
+    #auth-login form { display:flex; flex-direction:column; gap:14px; justify-content: space-evenly; flex: 1 1 auto; }
+    #auth-login p { margin-top: 0; }
+    .auth-card .link { background:none; border:none; color:#f5f5dc; text-decoration:underline; padding:0; cursor:pointer; font-weight:700; }
+    .auth-card .error { color:#ffdddd; font-weight:700; }
+    .auth-card .success { color:#d8ffd8; font-weight:700; }
+    .footer { margin-top: 10px; color: #583101; text-align: center; font-weight: 700; }
+  </style>
+  <style>
+    /* Strengthen neuromorphic texture across container and header */
+    .game-container { position: relative; border-radius: 16px; box-shadow: -12px -12px 24px rgba(255,255,255,0.08), 12px 12px 24px rgba(0,0,0,0.35), inset -2px -2px 4px rgba(255,255,255,0.06), inset 2px 2px 4px rgba(0,0,0,0.22); overflow: hidden; }
+    .game-container::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:0.22; background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), radial-gradient(rgba(0,0,0,0.06) 1px, transparent 1px); background-size: 3px 3px, 3px 3px; background-position: 0 0, 1px 2px; mix-blend-mode: multiply; }
+    header { position: relative; overflow:hidden; background-color: #7f4f24 !important; box-shadow: -8px -8px 16px rgba(255,255,255,0.08), 8px 8px 16px rgba(0,0,0,0.35), inset -2px -2px 4px rgba(255,255,255,0.06), inset 2px 2px 4px rgba(0,0,0,0.25); }
+    header::before { content:""; position:absolute; inset:0; pointer-events:none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='hn'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.10 0'/></filter><rect width='100%' height='100%' filter='url(%23hn)'/></svg>"), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='hn2'><feTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23hn2)'/></svg>"); background-blend-mode: overlay, overlay; background-size: 220px 220px, 160px 160px; background-position: 0 0, 60px 40px; mix-blend-mode: overlay; }
+  </style>
+  <style>
+    .game-container { max-width: 1100px !important; }
+    .hero-img { flex: 0 0 740px !important; }
+    .auth-card { flex: 0 0 280px !important; }
+    @media (max-width: 1100px) {
+      .hero-wrap { flex-direction: column; }
+      .hero-img { flex: 1 1 auto !important; }
+      .auth-card { flex: 1 1 auto; width: 100%; }
+    }
+  </style>
+  </head>
+<body>
+  <div class="game-container" style="max-width:1100px; margin: 24px auto;">
+    <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;background-color:#7f4f24;color:#fff;padding:12px 16px;border-radius:14px;">
+      <div class="title">Chess4tsa</div>
+    </header>
+
+    <section class="hero" style="position:relative; z-index:1;">
+      <div class="hero-wrap">
+        <div class="hero-img">
+          <img src="images/chess image.jpg" alt="Chess frontpage image" />
+        </div>
+        <aside class="auth-card" aria-label="Login and Signup">
+          <div id="auth-login">
+            <h2><strong>LOGIN TO PLAY</strong></h2>
+            <form id="login-form">
+              <div>
+                <label for="login-username">Username</label>
+                <input id="login-username" type="text" required />
+              </div>
+              <div>
+                <label for="login-password">Password</label>
+                <input id="login-password" type="password" required />
+              </div>
+              <button type="submit">Log In</button>
+              <div id="login-msg" role="status"></div>
+            </form>
+            <p>Don't have an account? <button class="link" id="show-signup">Create account</button></p>
+          </div>
+
+          <div id="auth-signup" style="display:none;">
+            <h2>Create your account</h2>
+            <form id="signup-form">
+              <div>
+                <label for="signup-username">Username</label>
+                <input id="signup-username" type="text" required />
+              </div>
+              <div>
+                <label for="signup-email">Email</label>
+                <input id="signup-email" type="email" required />
+              </div>
+              <div>
+                <label for="signup-password">Password</label>
+                <input id="signup-password" type="password" required />
+              </div>
+              <button type="submit">Sign Up</button>
+              <div id="signup-msg" role="status"></div>
+            </form>
+            <p style="margin-top:10px;">Already have an account? <button class="link" id="show-login">Log in</button></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="footer">© 2025 Chess</footer>
+  </div>
+  <script src="js/api-config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function(){
+      const loginView = document.getElementById('auth-login');
+      const signupView = document.getElementById('auth-signup');
+      const showSignupBtn = document.getElementById('show-signup');
+      const showLoginBtn = document.getElementById('show-login');
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+      const loginMsg = document.getElementById('login-msg');
+      const signupMsg = document.getElementById('signup-msg');
+
+      function clearMsgs(){ loginMsg.textContent = ''; loginMsg.className = ''; signupMsg.textContent = ''; signupMsg.className = ''; }
+      function showLogin(){ clearMsgs(); loginView.style.display = ''; signupView.style.display = 'none'; }
+      function showSignup(){ clearMsgs(); loginView.style.display = 'none'; signupView.style.display = ''; }
+
+      if (showSignupBtn) showSignupBtn.addEventListener('click', showSignup);
+      if (showLoginBtn) showLoginBtn.addEventListener('click', showLogin);
+
+      // Use dynamic API base URL (works for both local and production)
+      const API_BASE = window.API_BASE || window.location.origin;
+      function setCurrentUser(username){ localStorage.setItem(App.STORAGE.currentUser, username || ''); }
+
+      if (loginForm) loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault(); clearMsgs();
+        const u = document.getElementById('login-username').value.trim();
+        const p = document.getElementById('login-password').value;
+        try {
+          const resp = await fetch(`${API_BASE}/api/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: u, password: p })
+          });
+          const data = await resp.json().catch(() => ({ ok:false, error:'Invalid response' }));
+          if (!resp.ok || !data.ok) {
+            loginMsg.textContent = data.error || `Login failed (status ${resp.status}).`;
+            loginMsg.className = 'error';
+            return;
+          }
+          setCurrentUser(data.user.username);
+          loginMsg.textContent = 'Logged in successfully.'; loginMsg.className = 'success';
+          setTimeout(() => { window.location.href = 'profile.html'; }, 400);
+        } catch (err) {
+          loginMsg.textContent = 'Network error. Please try again.';
+          loginMsg.className = 'error';
+        }
+      });
+
+      if (signupForm) signupForm.addEventListener('submit', async (e) => {
+        e.preventDefault(); clearMsgs();
+        const u = document.getElementById('signup-username').value.trim();
+        const em = document.getElementById('signup-email').value.trim();
+        const p = document.getElementById('signup-password').value;
+        if (!u || !em || !p){ signupMsg.textContent = 'All fields are required.'; signupMsg.className = 'error'; return; }
+        try {
+          const resp = await fetch(`${API_BASE}/api/signup`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: u, email: em, password: p })
+          });
+          const data = await resp.json().catch(() => ({ ok:false, error:'Invalid response' }));
+          if (!resp.ok || !data.ok) {
+            signupMsg.textContent = data.error || `Signup failed (status ${resp.status}).`;
+            signupMsg.className = 'error';
+            return;
+          }
+          setCurrentUser(data.user.username);
+          signupMsg.textContent = 'Account created. You are logged in.'; signupMsg.className = 'success';
+          setTimeout(() => { window.location.href = 'profile.html'; }, 400);
+        } catch (err) {
+          signupMsg.textContent = 'Network error. Please try again.';
+          signupMsg.className = 'error';
+        }
+      });
+
+      // Always show homepage; redirect only after login/signup
+      showLogin();
+    })();
+  </script>
+</body>
+</html>
